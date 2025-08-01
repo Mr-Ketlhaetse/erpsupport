@@ -86,7 +86,7 @@ app_license = "mit"
 # ------------
 
 # before_install = "erpsupport.install.before_install"
-# after_install = "erpsupport.install.after_install"
+after_install = "erpsupport.install.after_install"
 
 # Uninstallation
 # ------------
@@ -120,13 +120,13 @@ app_license = "mit"
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+    "Support Ticket": "erpsupport.erpsupport.doctype.support_ticket.support_ticket.get_permission_query_conditions",
+}
+
+has_permission = {
+    "Support Ticket": "erpsupport.erpsupport.doctype.support_ticket.support_ticket.has_permission",
+}
 
 # Document Events
 # ---------------
@@ -236,4 +236,61 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
+# Add your app to the apps page
+add_to_apps_screen = [
+    {
+        "name": "erpsupport",
+        # "logo": "/assets/erpsupport/images/logo.png",  # Optional: add a logo
+        "title": "ERPSupport",
+        "route": "/app",  # This will take users to the desk
+        # "has_permission": "erpsupport.api.check_app_permission"  # Optional permission check
+    }
+]
+
+# Email templates
+email_templates = [
+    {
+        "name": "new_ticket_notification",
+        "subject": "New Support Ticket: {{ ticket.title }}",
+        "path": "templates/emails/new_ticket_notification.html"
+    },
+    {
+        "name": "ticket_assignment_notification", 
+        "subject": "Ticket Assigned: {{ ticket.title }}",
+        "path": "templates/emails/ticket_assignment_notification.html"
+    },
+    {
+        "name": "ticket_status_notification",
+        "subject": "Ticket Status Update: {{ ticket.title }}",
+        "path": "templates/emails/ticket_status_notification.html"
+    }
+]
+
+# Default settings - can be overridden in site config
+default_settings = [
+    {
+        "doctype": "System Settings",
+        "fieldname": "enable_support_email_notifications",
+        "value": 1
+    }
+]
+
+# Fixtures
+fixtures = [
+    {
+        "doctype": "Role",
+        "filters": [
+            ["name", "in", ["Support User", "Support Agent", "Support Manager"]]
+        ]
+    },
+    {
+        "doctype": "Custom Role", 
+        "filters": [
+            ["name", "in", ["Support User", "Support Agent", "Support Manager"]]
+        ]
+    }
+]
+
+
 

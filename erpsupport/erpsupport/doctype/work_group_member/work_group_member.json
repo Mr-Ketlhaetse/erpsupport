@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "creation": "2025-07-31 22:30:59.012859",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "role_in_group",
+  "can_assign_tickets"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "role_in_group",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Role in Group"
+  },
+  {
+   "default": "0",
+   "fieldname": "can_assign_tickets",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Can Assign Tickets"
+  }
+ ],
+ "istable": 1,
+ "modified": "2024-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Erpsupport",
+ "name": "Work Group Member",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

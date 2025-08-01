@@ -1,0 +1,31 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+    <h2>Support Ticket Assigned</h2>
+    
+    <p>Hello,</p>
+    
+    <p>A support ticket has been assigned to you:</p>
+    
+    <div style="background-color: #f5f5f5; padding: 15px; margin: 20px 0; border-left: 4px solid #28a745;">
+        <h3>{{ ticket.title }}</h3>
+        <p><strong>Ticket ID:</strong> {{ ticket.name }}</p>
+        <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+        <p><strong>Status:</strong> {{ ticket.status }}</p>
+        {% if ticket.assigned_to_group %}
+        <p><strong>Assigned to Group:</strong> {{ ticket.assigned_to_group }}</p>
+        {% endif %}
+        {% if ticket.assigned_to_user %}
+        <p><strong>Assigned to User:</strong> {{ ticket.assigned_to_user }}</p>
+        {% endif %}
+    </div>
+    
+    {% if ticket.assignment_notes %}
+    <p><strong>Assignment Notes:</strong></p>
+    <div style="background-color: #ffffff; padding: 10px; border: 1px solid #ddd;">
+        {{ ticket.assignment_notes }}
+    </div>
+    {% endif %}
+    
+    <p>Please log in to the system to view the full ticket details and begin working on it.</p>
+    
+    <p>Best regards,<br>Support System</p>
+</div>
